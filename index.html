@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nl" data-taal="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiskunde 3 · Mathematics 3</title>
+<script>
+  // taalkeuze vóór het tekenen: ?lang=en of #en, dan eerdere keuze, dan de taal van de browser
+  (function () {
+    var q = (location.search + location.hash).toLowerCase(), t = null;
+    if (/lang=en|#en\b/.test(q)) t = "en"; else if (/lang=nl|#nl\b/.test(q)) t = "nl";
+    if (!t) { try { t = localStorage.getItem("e1w3-taal"); } catch (e) {} }
+    if (!t) t = /^nl/i.test(navigator.language || "") ? "nl" : "en";
+    document.documentElement.setAttribute("data-taal", t); document.documentElement.lang = t;
+  })();
+</script>
+<style>
+  :root { --tekst: #1f2328; --zacht: #59616b; --rand: #d0d4d9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--tekst); background: #f6f7f8; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  html[data-taal="nl"] [lang="en"], html[data-taal="en"] [lang="nl"] { display: none !important; }
+  .kop { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 12px; }
+  h1 { font-size: 1.6rem; margin: 0; flex: 1; }
+  .taalkeuze { display: inline-flex; border: 1px solid var(--tekst); border-radius: 8px; overflow: hidden; flex: none; margin-top: 4px; }
+  .taalkeuze button { font: inherit; font-weight: 700; font-size: .9rem; letter-spacing: .03em; border: 0; background: #fff; color: var(--tekst);
+    padding: 6px 12px; min-width: 48px; min-height: 36px; cursor: pointer; }
+  .taalkeuze button[aria-pressed="true"] { background: var(--tekst); color: #fff; }
+  .taalkeuze button:focus-visible { outline: 3px solid #8a939d; outline-offset: -3px; }
+  .intro { color: var(--zacht); margin: 0 0 26px; }
+  a { color: var(--tekst); }
+  ul.weken { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.weken li { background: #fff; border: 1px solid var(--rand); border-radius: 6px; }
+  ul.weken li:hover, ul.weken li:focus-within { border-color: var(--tekst); }
+  ul.weken a.speler { display: block; padding: 14px 18px 4px; text-decoration: none; color: inherit; }
+  .wk { font-weight: 600; }
+  .onderwerp { display: block; color: var(--zacht); font-size: .95rem; }
+  .pdf { display: block; padding: 0 18px 12px; font-size: .85rem; color: var(--zacht); }
+  .pdf a { color: var(--zacht); }
+  h2 { font-size: 1.1rem; margin: 34px 0 8px; }
+  ul.tips { padding-left: 20px; margin: 0; }
+  ul.tips li { margin-bottom: 4px; }
+  footer { margin-top: 40px; font-size: .85rem; color: var(--zacht); border-top: 1px solid var(--rand); padding-top: 12px; }
+  @media (max-width: 480px) { main { padding: 18px 12px 40px; } h1 { font-size: 1.3rem; } ul.weken a.speler { padding: 12px 14px 4px; } .pdf { padding: 0 14px 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kop">
+    <h1><span lang="nl">Wiskunde 3: Vectoren, matrices en differentiaalvergelijkingen</span><span lang="en">Mathematics 3: Vectors, matrices and differential equations</span></h1>
+    <div class="taalkeuze" role="group" aria-label="Taal / Language">
+      <button type="button" data-kies="nl" aria-pressed="true" title="Nederlands">NL</button>
+      <button type="button" data-kies="en" aria-pressed="false" title="English">EN</button>
+    </div>
+  </div>
+
+  <p class="intro" lang="nl">Elektrotechniek, jaar 1, periode 3. Hier vind je de reader, de dia's van de colleges en het formuleblad.
+     De reader bevat per week de uitleg, voorbeelden, opgaven, Matlab-opgaven en antwoorden. Week 8 is een oefententamen.</p>
+  <p class="intro" lang="en">Electrical Engineering, year 1, term 3. Here you find the course notes, the lecture slides and the formula sheet.
+     For every week the course notes contain the explanation, examples, exercises, Matlab exercises and answers. Week 8 is a practice exam.</p>
+
+  <h2><span lang="nl">Reader</span><span lang="en">Course notes</span></h2>
+  <ul class="weken">
+    <li><a class="speler" lang="nl" href="E1_W3_Reader_261206.pdf"><span class="wk">Reader (PDF)</span>
+        <span class="onderwerp">Uitleg, voorbeelden, opgaven, Matlab en antwoorden van week 1 tot en met 8</span></a>
+        <a class="speler" lang="en" href="E1_W3_Reader_EN_261206.pdf"><span class="wk">Course notes (PDF)</span>
+        <span class="onderwerp">Explanations, examples, exercises, Matlab and answers for weeks 1 to 8</span></a>
+        <span class="pdf"><a lang="nl" href="E1_W3_Reader_EN_261206.pdf">Engelse versie</a><a lang="en" href="E1_W3_Reader_261206.pdf">Dutch version</a></span></li>
+    <li><a class="speler" lang="nl" href="E1_W3_Formuleblad_261206.pdf"><span class="wk">Formuleblad (PDF)</span>
+        <span class="onderwerp">Alle formules en Matlab-commando's van de module op een rij</span></a>
+        <a class="speler" lang="en" href="E1_W3_FormulaSheet_EN_261206.pdf"><span class="wk">Formula sheet (PDF)</span>
+        <span class="onderwerp">All formulas and Matlab commands of the module at a glance</span></a>
+        <span class="pdf"><a lang="nl" href="E1_W3_FormulaSheet_EN_261206.pdf">Engelse versie</a><a lang="en" href="E1_W3_Formuleblad_261206.pdf">Dutch version</a></span></li>
+  </ul>
+
+  <h2><span lang="nl">Dia's per week</span><span lang="en">Slides per week</span></h2>
+  <ul class="weken">
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week1_261206.pdf" data-en="E1_W3_Slides_Week1_EN_261206.pdf" href="E1_W3_Presentatie_Week1_261206.pdf"><span class="wk">Week 1</span>
+        <span class="onderwerp" lang="nl">Vectoren: rekenen, inwendig product en uitwendig product</span>
+        <span class="onderwerp" lang="en">Vectors: arithmetic, dot product and cross product</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week2_261206.pdf" data-en="E1_W3_Slides_Week2_EN_261206.pdf" href="E1_W3_Presentatie_Week2_261206.pdf"><span class="wk">Week 2</span>
+        <span class="onderwerp" lang="nl">Matrices en stelsels lineaire vergelijkingen</span>
+        <span class="onderwerp" lang="en">Matrices and systems of linear equations</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week3_261206.pdf" data-en="E1_W3_Slides_Week3_EN_261206.pdf" href="E1_W3_Presentatie_Week3_261206.pdf"><span class="wk">Week 3</span>
+        <span class="onderwerp" lang="nl">Determinanten, de inverse matrix en de kleinste-kwadratenmethode</span>
+        <span class="onderwerp" lang="en">Determinants, the inverse matrix and the method of least squares</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week4_261206.pdf" data-en="E1_W3_Slides_Week4_EN_261206.pdf" href="E1_W3_Presentatie_Week4_261206.pdf"><span class="wk">Week 4</span>
+        <span class="onderwerp" lang="nl">Differentiaalvergelijkingen: inleiding en eerste orde</span>
+        <span class="onderwerp" lang="en">Differential equations: introduction and first order</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week5_261206.pdf" data-en="E1_W3_Slides_Week5_EN_261206.pdf" href="E1_W3_Presentatie_Week5_261206.pdf"><span class="wk">Week 5</span>
+        <span class="onderwerp" lang="nl">Lineaire differentiaalvergelijkingen van de eerste orde</span>
+        <span class="onderwerp" lang="en">First-order linear differential equations</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week6_261206.pdf" data-en="E1_W3_Slides_Week6_EN_261206.pdf" href="E1_W3_Presentatie_Week6_261206.pdf"><span class="wk">Week 6</span>
+        <span class="onderwerp" lang="nl">Toepassingen: afkoelen, RL- en RC-netwerken</span>
+        <span class="onderwerp" lang="en">Applications: cooling, RL and RC networks</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" data-nl="E1_W3_Presentatie_Week7_261206.pdf" data-en="E1_W3_Slides_Week7_EN_261206.pdf" href="E1_W3_Presentatie_Week7_261206.pdf"><span class="wk">Week 7</span>
+        <span class="onderwerp" lang="nl">Lineaire differentiaalvergelijkingen van de tweede orde; RLC-netwerken</span>
+        <span class="onderwerp" lang="en">Second-order linear differential equations; RLC networks</span></a>
+        <span class="pdf"><span lang="nl">dia's als PDF</span><span lang="en">slides as PDF</span></span></li>
+    <li><a class="speler" lang="nl" href="E1_W3_Reader_261206.pdf"><span class="wk">Week 8</span>
+        <span class="onderwerp">Oefententamen (in de reader, week 8)</span></a>
+        <a class="speler" lang="en" href="E1_W3_Reader_EN_261206.pdf"><span class="wk">Week 8</span>
+        <span class="onderwerp">Practice exam (in the course notes, week 8)</span></a>
+        <span class="pdf"><span lang="nl">met antwoorden en Matlab-opgaven</span><span lang="en">with answers and Matlab exercises</span></span></li>
+  </ul>
+
+  <h2><span lang="nl">Tips</span><span lang="en">Tips</span></h2>
+  <ul class="tips" lang="nl">
+    <li>Lees de uitleg en de voorbeelden met pen en papier en reken elke stap na.</li>
+    <li>Maak de opgaven eerst met de hand en controleer daarna met je rekenmachine of met Matlab.</li>
+    <li>Maak de Matlab-opgaven zelf, zonder AI: alleen dan leer je wat Matlab doet.</li>
+    <li>Gebruik AI als oefenmaatje: vraag om een hint of laat je overhoren, niet om het antwoord.</li>
+  </ul>
+  <ul class="tips" lang="en">
+    <li>Read the explanations and examples with pen and paper and check every step.</li>
+    <li>Do the exercises by hand first, then check with your calculator or with Matlab.</li>
+    <li>Do the Matlab exercises yourself, without AI: only then do you learn what Matlab does.</li>
+    <li>Use AI as a practice partner: ask for a hint or let it quiz you, not for the answer.</li>
+  </ul>
+
+  <footer><span lang="nl">Lesmateriaal van Nico Booij, vrij te gebruiken onder <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>.</span><span lang="en">Course material by Nico Booij, free to use under <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a>.</span></footer>
+</main>
+<script>
+  function kiesTaal(t) {
+    document.documentElement.setAttribute("data-taal", t); document.documentElement.lang = t;
+    document.querySelectorAll(".taalkeuze button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kies === t ? "true" : "false"); });
+    document.querySelectorAll("a[data-en]").forEach(function (a) { a.href = t === "en" ? a.dataset.en : a.dataset.nl; });
+    document.title = t === "en" ? "Mathematics 3: Vectors, matrices and differential equations" : "Wiskunde 3: Vectoren, matrices en differentiaalvergelijkingen";
+    try { localStorage.setItem("e1w3-taal", t); } catch (e) {}
+  }
+  document.querySelectorAll(".taalkeuze button").forEach(function (b) { b.onclick = function () { kiesTaal(b.dataset.kies); }; });
+  kiesTaal(document.documentElement.getAttribute("data-taal"));
+</script>
+</body>
+</html>
